@@ -1,0 +1,82 @@
+/* v4: 可维护的版式与交互覆盖层，保留原作品数据。 */
+:root { --ease-out: cubic-bezier(.22,1,.36,1); }
+html { scroll-padding-top: 110px; }
+.site-header .header-inner { justify-content:flex-start; gap:0; }
+.site-header nav { margin-left:auto; gap:clamp(16px,2vw,30px); }
+.site-header .header-contact { margin-left:32px; flex-shrink:0; }
+.editorial-hero .hero-title { top:var(--name-align-offset,0px); }
+.editorial-hero h1.name-title { opacity:.55; }
+/* 以 v9 字体为基准，仅纵向压缩 20%，宽度不变。 */
+.editorial-hero .name-title svg { transform:scaleY(.8); transform-origin:50% 50%; }
+/* 保持主题四字完整，在不同卡宽下均不拆字。 */
+.case-cover.changzhou { padding:clamp(22px,5.2%,48px); justify-content:center; background:radial-gradient(ellipse at 95% 0%,#677b4d4d,transparent 65%),linear-gradient(130deg,#2c392e,#15211c); }
+.case-cover.changzhou strong { display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:20px 0 15px; width:100%; letter-spacing:.035em; }
+.changzhou-place { display:block; font-size:clamp(14px,1.7vw,22px); color:#c3d4b8; letter-spacing:.25em; line-height:1.2; }
+.changzhou-subject { display:block; white-space:nowrap; font-size:clamp(28px,3.8vw,60px); line-height:1.12; letter-spacing:.035em; }
+.case-cover.changzhou .case-cover-type { max-width:72%; font-size:clamp(9px,.9vw,12px); letter-spacing:.12em; }
+.case-cover.changzhou .case-cover-label { top:18px; right:18px; }
+/* 入场、悬停与按下采用同一套速度曲线。 */
+a,button { -webkit-tap-highlight-color:transparent; }
+a:focus-visible,button:focus-visible { outline:2px solid var(--signal,#e06b43); outline-offset:6px; }
+.header-contact,.solid-button,.outline-button { transition:background .25s,color .25s,border-color .25s,box-shadow .25s,translate .3s var(--ease-out); }
+.header-contact:hover,.solid-button:hover { translate:0 -3px; box-shadow:0 8px 28px #0003; }
+.header-contact:active,.solid-button:active,button:active { translate:0 1px; }
+.project-card { transition:translate .5s var(--ease-out); }
+.project-card:hover { translate:0 -6px; }
+.project-cover { border:1px solid #ffffff0d; transition:border-color .35s,box-shadow .4s; }
+.project-card:hover .project-cover { border-color:#cad5bc70; box-shadow:0 20px 55px #0004; }
+.project-cover::after { content:""; pointer-events:none; position:absolute; inset:0; opacity:0; background:radial-gradient(420px circle at var(--pointer-x,50%) var(--pointer-y,50%),#fff2,transparent 65%); transition:opacity .4s; }
+.project-card:hover .project-cover::after { opacity:1; }
+.project-heading h3,.project-caption svg { transition:color .25s; }
+.skill-card,.process-entry { transition:border-color .35s,box-shadow .35s,translate .4s var(--ease-out); }
+.skill-card:hover,.process-entry:hover { translate:0 -4px; border-color:#ffffff50; box-shadow:0 16px 40px #0002; }
+.work-tabs button { transition:color .25s,background .25s; }
+.work-tabs button.active { background:#ffffff08; }
+.work-tabs button.active::after { animation:tab-line .4s var(--ease-out) both; transform-origin:left; }
+@keyframes tab-line { from{transform:scaleX(.12)} to{transform:scaleX(1)} }
+.scroll-progress { position:fixed; top:0; left:0; right:0; height:2px; z-index:10000; background:var(--signal,#dd6642); transform:scaleX(var(--scroll-progress,0)); transform-origin:left; pointer-events:none; }
+.back-to-top { position:fixed; z-index:20; right:28px; bottom:28px; width:48px; height:48px; display:grid; place-items:center; border:1px solid #e4ead94d; border-radius:50%; background:#19211de8; color:#e5e9df; backdrop-filter:blur(15px); opacity:0; visibility:hidden; translate:0 12px; transition:opacity .3s,translate .3s,visibility .3s,background .2s; cursor:pointer; }
+.back-to-top.is-visible { visibility:visible; opacity:1; translate:0 0; }
+.back-to-top:hover { background:#434f3e; }
+.click-pulse { position:fixed; z-index:10001; width:12px; height:12px; margin:-6px; border:1px solid #e8eddbb3; border-radius:50%; pointer-events:none; animation:click-pulse .55s ease-out forwards; }
+@keyframes click-pulse { from{opacity:.8;transform:scale(1)} to{opacity:0;transform:scale(5)} }
+@media(max-width:1100px) { .site-header .header-contact{margin-left:22px;gap:12px} }
+@media(max-width:700px) {
+ .site-header .header-inner { display:grid; grid-template-columns:auto 1fr; grid-template-areas:"brand contact" "nav nav"; height:auto; padding-top:16px; padding-bottom:12px; row-gap:10px; }
+ .wordmark { grid-area:brand; }
+ .site-header nav { grid-area:nav; justify-self:end; margin:0; gap:22px; font-size:12px; }
+ .site-header nav a:last-child { display:block; }
+ .site-header .header-contact { grid-area:contact; justify-self:end; margin:0; font-size:12px; gap:10px; padding:9px 12px; border:1px solid #ffffff40; }
+ .header-contact svg { width:15px; height:15px; }
+ .site-header.is-docked .header-inner { height:auto; }
+ .editorial-hero .hero-topline { visibility:hidden; }
+ .editorial-hero .hero-title { z-index:1; }
+ .back-to-top { right:16px; bottom:16px; width:42px; height:42px; }
+ .case-cover.changzhou strong { gap:8px; margin:16px 0 12px; }
+ .changzhou-subject { font-size:clamp(28px,7.4vw,46px); }
+ .changzhou-place { font-size:16px; }
+ .case-cover.changzhou .case-cover-type { font-size:9px; }
+ .case-cover.changzhou .case-cover-label { top:14px; right:14px; font-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ html { scroll-behavior:auto!important; }
+ *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+ .project-card:hover,.skill-card:hover,.process-entry:hover,.header-contact:hover,.solid-button:hover { translate:none; }
+ .click-pulse { display:none; }
+}
+/* 大字跨越画幅边线时，让说明文字让出空间，避免叠字。 */
+.editorial-hero .hero-topline { visibility:hidden; }
+.has-motion .editorial-hero .hero-title[data-reveal] { transform:none; opacity:1; }
+.project-dialog[open] { animation:dialog-enter .38s var(--ease-out) both; }
+.project-dialog[open]::backdrop { animation:backdrop-enter .3s ease both; }
+.dialog-close { transition:rotate .3s,background .25s,border-color .25s; }
+.dialog-close:hover { rotate:90deg; }
+@keyframes dialog-enter { from{opacity:0;translate:0 18px} to{opacity:1;translate:0 0} }
+@keyframes backdrop-enter { from{opacity:0} to{opacity:1} }
+@media(prefers-reduced-motion:reduce) { .dialog-close:hover{rotate:none} }
+
+/* 字体字形、字族和字重沿用用户上传版本，不额外描边。 */
+
+/* Windows 优先沿用原版 Impact；无此字体的设备使用随站点提供的粗窄后备字体。 */
+@font-face { font-family:"Portfolio Heavy"; src:url("./fonts/Anton-Regular.ttf") format("truetype"); font-weight:400 900; font-style:normal; font-display:swap; }
+.editorial-hero .name-title text { font-family:Impact,"Portfolio Heavy","Arial Black",Arial,sans-serif; font-weight:900; stroke:none; }
